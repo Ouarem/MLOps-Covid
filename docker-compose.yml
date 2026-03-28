@@ -1,0 +1,21 @@
+services:
+  mlflow-ui:
+    image: ouaremdjamila/mlflow-ui:latest
+    container_name: mlflow-ui
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./mlflow:/app/mlflow
+
+  mlflow-trainer:
+    image: ouaremdjamila/mlflow-trainer:latest
+    container_name: mlflow-trainer
+    env_file:
+      - .env
+    volumes:
+      - ./mlflow:/app/mlflow
+      - ./data:/app/data
+    depends_on:
+      - mlflow-ui
+    environment:
+      - MLFLOW_TRACKING_URI=http://mlflow-ui:5000

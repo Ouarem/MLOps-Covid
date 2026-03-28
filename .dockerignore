@@ -1,0 +1,8 @@
+# Ignorer les données et l'environnement virtuel
+.env
+.venv/
+__pycache__/
+*.pyc
+data/
+mlflow/
+.git/

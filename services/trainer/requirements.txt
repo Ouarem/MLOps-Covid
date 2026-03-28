@@ -1,0 +1,11 @@
+python-dotenv
+mlflow
+tensorflow
+pandas
+numpy
+scikit-learn
+matplotlib
+kagglehub
+kaggle
+pillow
+tensorboard
